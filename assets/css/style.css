@@ -1,10 +1,126 @@
+#hero {
+  position: relative;
+  background: linear-gradient(160deg, #FFE9C8, #FE9E55);
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+.hero-image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 650px;
+}
+
 .text-about{
     font-size: 20px;
-    color: #3e5055;
+    color: #242e31;
 }
 
 .area-visi-misi{
     font-size: 20px;
     color: #3e5055;
     text-align: justify;
+}
+
+.button-lg-primary {
+  background: #FFE9C8;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #E55100;
+  border: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.button-lg-primary:hover {
+  background: #FE9E55;
+  color: #FFE9C8;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* ----------------------------------------------------------------------------- */
+
+/* In your <style> block */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+}
+
+/* Grayscale + hover color — same as your Tailwind version */
+.partner-logo {
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter .3s, opacity .3s;
+}
+.partner-logo:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+/* text color  */
+
+.text-default-1{
+    color: #FFE9C8;
+}
+.text-default-2{
+    color: #FE9E55;
+}
+.text-default-3{
+    color: #FF7700;
+}
+.text-default-4{
+    color: #E55100;
+}
+.text-default-5{
+    color: #691F02;
+}
+
+/* ./ text color  */
+
+/* bg color  */
+
+.bgc-default-1{
+    background-color: #f9e7cd;
+}
+.bgc-default-2{
+    background-color: #FE9E55;
+}
+.bgc-default-3{
+    background-color: #FF7700;
+}
+.bgc-default-4{
+    background-color: #E55100;
+}
+.bgc-default-5{
+    background-color: #691F02;
+}
+
+
+/* ./ bg color  */
+
+.padd-2{
+  padding: 20px 20px;
+}
+
+.padd-y-2{
+  padding: 20px 0;
+}
+
+.padd-x-2{
+  padding: 0 20px;
 }
