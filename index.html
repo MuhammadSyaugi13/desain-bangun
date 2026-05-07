@@ -1,881 +1,1344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>DESAIN-BANGUN</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.ico" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <meta name="description" content="PT. Kharisma Baja Mandiri - General Contractor & Supplier">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS VARIABLES & ROOT
+    ============================================= */
+    :root {
+      --clr-1: #FFE9C8;
+      --clr-2: #FE9E55;
+      --clr-3: #FF7700;
+      --clr-4: #E55100;
+      --clr-5: #691F02;
+      --clr-dark: #1a1a1a;
+      --clr-text: #3d3d3d;
+      --clr-muted: #888;
+      --clr-light-bg: #fdf5ec;
+      --ff-display: 'DM Sans', sans-serif;
+      --ff-body: 'DM Sans', sans-serif;
+      --transition: 0.3s ease;
+      --radius: 12px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.10);
+    }
 
-  <!-- =======================================================
-  * Template Name: QuickStart
-  * Template URL: https://bootstrapmade.com/quickstart-bootstrap-startup-website-template/
-  * Updated: Aug 07 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      color: var(--clr-text);
+      background: #fff;
+    }
+
+    h1, h2, h3 { font-family: var(--ff-display); }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      z-index: 1000;
+      transition: all var(--transition);
+    }
+
+    #header .navbar-brand img {
+      height: 40px;
+      width: auto;
+      margin-right: 10px;
+    }
+
+    #header .navbar-brand .sitename {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    #header .sitename span { color: var(--clr-3); }
+
+    .navbar-nav .nav-link {
+      font-family: var(--ff-body);
+      font-weight: 500;
+      color: var(--clr-text) !important;
+      padding: 0.5rem 1rem !important;
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1rem; right: 1rem;
+      height: 2px;
+      background: var(--clr-3);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      border-radius: 2px;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--clr-4) !important;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .navbar-toggler { border: none; outline: none !important; box-shadow: none !important; }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 40%, #FFCC80 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Decorative orbs */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254,158,85,0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,81,0,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 50px 0 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,119,0,0.12);
+      color: var(--clr-4);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255,119,0,0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--clr-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .accent { color: var(--clr-3); }
+
+    .hero-description {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #5a4a3a;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-hero-primary {
+      background: var(--clr-4);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+      box-shadow: 0 8px 24px rgba(229,81,0,0.35);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--clr-5);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(229,81,0,0.45);
+    }
+
+    .btn-hero-secondary {
+      color: var(--clr-4);
+      border: 2px solid var(--clr-4);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      margin-left: 1rem;
+    }
+
+    .btn-hero-secondary:hover {
+      background: var(--clr-4);
+      color: #fff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .hero-stat-item .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clr-4);
+      line-height: 1;
+    }
+
+    .hero-stat-item .stat-label {
+      font-size: 0.78rem;
+      color: #7a6a5a;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-image-wrapper {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      height: 90%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-image {
+      height: 100%;
+      max-height: 88vh;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom right;
+      display: block;
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-image-wrapper {
+        position: relative;
+        height: auto;
+        margin-top: 3rem;
+        justify-content: center;
+      }
+      .hero-image {
+        max-height: 380px;
+        height: auto;
+        width: 85%;
+      }
+      .hero-content { padding: 100px 0 20px; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    }
+
+    @media (max-width: 575.98px) {
+      .btn-hero-secondary { margin-left: 0; margin-top: 0.75rem; }
+      .hero-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
+      .hero-image { width: 100%; max-height: 280px; }
+    }
+
+    /* =============================================
+       SECTION SHARED
+    ============================================= */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title .subtitle-line {
+      width: 50px;
+      height: 3px;
+      background: var(--clr-3);
+      margin: 0.75rem auto 1rem;
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      color: var(--clr-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* =============================================
+       CLIENTS / MARQUEE
+    ============================================= */
+    #clients {
+      padding: 60px 0;
+      background: #fff;
+      border-bottom: 1px solid #f0e8de;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-wrapper { overflow: hidden; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .partner-logo {
+      height: 70px;
+      width: 140px;
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: 0.5;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+
+    .partner-logo:hover {
+      filter: grayscale(0);
+      opacity: 1;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      padding: 80px 0;
+      background: var(--clr-light-bg);
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #4a3e33;
+      margin-bottom: 1rem;
+    }
+
+    .visi-misi-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      height: 100%;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--clr-3);
+    }
+
+    .visi-misi-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 1rem;
+    }
+
+    .visi-misi-card p,
+    .visi-misi-card li {
+      font-size: 0.97rem;
+      color: #5a4e45;
+      line-height: 1.75;
+    }
+
+    .visi-misi-card ul {
+      padding-left: 1.2rem;
+    }
+
+    .visi-misi-card ul li + li { margin-top: 0.75rem; }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    #features {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .service-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .service-row.reverse { flex-direction: row-reverse; }
+
+    .service-img-wrap {
+      flex: 0 0 48%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .service-img-wrap:hover img { transform: scale(1.04); }
+
+    .service-items-list { flex: 1; }
+
+    .service-item-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 0.85rem;
+      background: var(--clr-light-bg);
+      border-left: 4px solid transparent;
+      transition: all var(--transition);
+      cursor: default;
+    }
+
+    .service-item-card:hover {
+      border-left-color: var(--clr-3);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transform: translateX(4px);
+    }
+
+    .service-item-card .svc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-2), var(--clr-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .service-item-card h5 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--clr-dark);
+    }
+
+    @media (max-width: 767.98px) {
+      .service-row,
+      .service-row.reverse { flex-direction: column; }
+      .service-img-wrap { flex: none; width: 100%; }
+    }
+
+    /* =============================================
+       VALUES SECTION
+    ============================================= */
+    #services {
+      padding: 80px 0;
+      background: var(--clr-light-bg);
+    }
+
+    .value-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      height: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-bottom: 4px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--clr-2), var(--clr-4));
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    }
+
+    .value-card .value-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .value-card .value-icon.orange { background: rgba(254,158,85,0.15); color: var(--clr-3); }
+    .value-card .value-icon.red   { background: rgba(229,81,0,0.12);   color: var(--clr-4); }
+    .value-card .value-icon.dark  { background: rgba(105,31,2,0.10);   color: var(--clr-5); }
+
+    .value-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .value-card p {
+      font-size: 0.93rem;
+      color: #6a5a50;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* =============================================
+       TEAM SECTION
+    ============================================= */
+    #team {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .team-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin: 8px;
+      transition: transform var(--transition);
+    }
+
+    .team-card:hover { transform: translateY(-5px); }
+
+    .team-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid var(--clr-2);
+    }
+
+    .team-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-card h4 {
+      font-size: 0.82rem;
+      color: var(--clr-3);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .team-stars { color: var(--clr-2); font-size: 0.7rem; margin-bottom: 0.75rem; }
+
+    /* Swiper custom */
+    .swiper-pagination-bullet { background: var(--clr-3); }
+    .swiper-pagination-bullet-active { background: var(--clr-4); }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      padding: 80px 0;
+      background: var(--clr-light-bg);
+    }
+
+    .contact-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      height: 100%;
+      transition: transform var(--transition);
+    }
+
+    .contact-card:hover { transform: translateY(-4px); }
+
+    .contact-card .contact-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-2), var(--clr-4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 0 auto 1.25rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--clr-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card p, .contact-card a {
+      color: #6a5a50;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-card a:hover { color: var(--clr-4); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--clr-dark);
+      color: #ccc;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer .footer-brand {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    footer .footer-brand span { color: var(--clr-3); }
+
+    footer p { margin: 0.25rem 0 0; font-size: 0.82rem; color: #888; }
+
+    /* =============================================
+       WHATSAPP FLOATING BUTTON
+    ============================================= */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      font-size: 1.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: wa-pulse 2.5s ease-in-out infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+      color: #fff;
+    }
+
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%       { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 10px rgba(37,211,102,0.1); }
+    }
+
+    /* =============================================
+       SCROLL TOP
+    ============================================= */
+    #scroll-top {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      z-index: 9998;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--clr-4);
+      color: #fff;
+      font-size: 1.2rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(229,81,0,0.35);
+      transition: all var(--transition);
+    }
+
+    #scroll-top.active { display: flex; }
+    #scroll-top:hover { background: var(--clr-5); color: #fff; transform: translateY(-2px); }
+
+    /* =============================================
+       PRELOADER
+    ============================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+
+    #preloader .loader {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #f0e8de;
+      border-top-color: var(--clr-4);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 
-<body class="index-page">
+<body>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+  <!-- Preloader -->
+  <div id="preloader"><div class="loader"></div></div>
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <img src="assets/img/logo-desain-bangun.png" alt="">
-        <h1 class="sitename">DESAIN-BANGUN</h1>
-      </a>
+  <!-- ======= NAVBAR ======= -->
+  <header id="header" class="fixed-top">
+    <nav class="navbar navbar-expand-xl py-2">
+      <div class="container-xl">
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html#hero" class="active">Home</a></li>
-          <li><a href="index.html#clients">Clients</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#features">Services</a></li>
-          <li><a href="index.html#services">Values</a></li>
-          <li><a href="index.html#team">Team</a></li>
-          
-          <li><a href="index.html#contact">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
+        <a href="#hero" class="navbar-brand d-flex align-items-center gap-2">
+          <img src="assets/img/logo-desain-bangun.png" alt="Logo" onerror="this.style.display='none'">
+          <span class="sitename">DESAIN-<span>BANGUN</span></span>
+        </a>
 
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4" style="color:var(--clr-4);"></i>
+        </button>
 
-    </div>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-1 mt-3 mt-xl-0">
+            <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#clients">Clients</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Values</a></li>
+            <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
   </header>
+  <!-- ======= /NAVBAR ======= -->
 
-  <main class="main">
 
-    <!-- Hero Section -->
+  <main>
 
-    <section id="hero" class="">
-      
-      <div class="container h-100">
-        <div class="row h-100 hero-tagline">
-            <div class="col-md-6">
-              <div class="fade-up mt-4">
+    <!-- ======= HERO SECTION ======= -->
+    <section id="hero">
+      <div class="container-xl position-relative hero-content">
+        <div class="row align-items-center min-vh-100" style="padding-top:20px; padding-bottom:20px;">
 
-                <h1 data-aos="fade-up">
-                  <span>
-                    DESAIN-<span class="text-default-3">BANGUN</span>
-                  </span>
-                </h1>
-                
-                <p data-aos="fade-up" class="">
-                  Kami menghadirkan solusi arsitektur dan desain interior yang modern, fungsional, dan estetis untuk hunian, kantor, maupun ruang komersial. Dengan perpaduan kreativitas dan detail pengerjaan yang profesional, kami membantu mewujudkan ruang impian yang nyaman, elegan, dan sesuai kebutuhan Anda.
-                </p>
+          <!-- Text Column -->
+          <div class="col-xl-6 col-lg-7 d-flex align-items-center" style="min-height:calc(100vh - 80px); padding:0 40px;">
+            <div>
+              <div class="hero-badge" data-aos="fade-up">Arsitektur & Desain Interior</div>
 
-                <button data-aos="fade-up" class="button-lg-primary">
-                  Hubungi Kami
-                </button>
+              <h1 class="hero-title" data-aos="fade-up" data-aos-delay="80">
+                DESAIN-<span class="accent">BANGUN</span>
+              </h1>
 
+              <p class="hero-description" data-aos="fade-up" data-aos-delay="160">
+                Kami menghadirkan solusi arsitektur dan desain interior yang modern, fungsional, dan estetis untuk hunian, kantor, maupun ruang komersial. Dengan kreativitas dan profesionalisme, kami mewujudkan ruang impian Anda.
+              </p>
+
+              <div class="hero-buttons d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="240">
+                <a href="https://wa.me/6281283979170?text=Hallo%20PT.%20Kharisma%20Baja%20Mandiri..." target="_blank" class="btn-hero-primary">
+                  <i class="bi bi-whatsapp me-2"></i>Hubungi Kami
+                </a>
+                <a href="#about" class="btn-hero-secondary">Pelajari Lebih →</a>
               </div>
-            </div>
 
-            <div class="col-md-6">
-              <img src="assets/img/mask-group.png" class="position-absolute end-0 bottom-0 hero-image" alt="architecture">
-              <div class="fade-up mt-4">
-
-                <div data-aos="fade-up">
+              <div class="hero-stats" data-aos="fade-up" data-aos-delay="320">
+                <div class="hero-stat-item">
+                  <div class="stat-num">10+</div>
+                  <div class="stat-label">Tahun Pengalaman</div>
                 </div>
-
+                <div class="hero-stat-item">
+                  <div class="stat-num">200+</div>
+                  <div class="stat-label">Proyek Selesai</div>
+                </div>
+                <div class="hero-stat-item">
+                  <div class="stat-num">50+</div>
+                  <div class="stat-label">Klien</div>
+                </div>
               </div>
             </div>
-
-        </div>
-      </div>
-
-    </section>
-
-    <!-- <section id="hero" class="hero section">
-      <div class="hero-bg">
-        <img src="assets/img/hero-bg-light.webp" alt="">
-      </div>
-      <div class="container text-center">
-        <div class="d-flex flex-column justify-content-center align-items-center">
-        
-          <div class="fade-up mt-4">
-            <h1 data-aos="fade-up">
-              <span>
-                DESAIN-<span class="text-default-3">BANGUN</span>
-              </span>
-              
-            </h1>
           </div>
-          
+
+          <!-- Image Column — absolutely positioned to bottom-right -->
+          <div class="col-xl-6 col-lg-5 d-none d-lg-block"></div>
         </div>
       </div>
 
-    </section> -->
-    
-    <!-- /Hero Section -->
+      <!-- Hero image: bottom-right of section -->
+      <div class="hero-image-wrapper d-none d-lg-flex">
+        <img src="assets/img/mask-group.png" class="hero-image" alt="Architecture" data-aos="fade-left" data-aos-delay="200"
+          onerror="this.style.display='none'">
+      </div>
+    </section>
+    <!-- ======= /HERO SECTION ======= -->
 
-    <!-- client section -->
-    <section id="clients" class="py-5 overflow-hidden">
+
+    <!-- ======= CLIENTS SECTION ======= -->
+    <section id="clients">
       <div class="container">
-        <h3 class="text-center fw-semibold mb-5">Clients</h3>
+        <div class="section-title" data-aos="fade-up">
+          <h2>Klien Kami</h2>
+          <div class="subtitle-line"></div>
+          <p>Dipercaya oleh berbagai perusahaan terkemuka</p>
+        </div>
       </div>
 
-      <div class="marquee-wrapper container">
+      <div class="marquee-wrapper" data-aos="fade-up" data-aos-delay="100">
         <div class="marquee-track">
-
-          <!-- Original set -->
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <!-- Original 8 logos -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/pertamina-logo.png" alt="Client 1" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/upnormal-logo.png" alt="Client 2" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/fore-logowebp.webp" alt="Client 3" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-1.png" alt="Client 4" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-2.png" alt="Client 5" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-3.png" alt="Client 6" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-4.png" alt="Client 7" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-5.png" alt="Client 8" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <!-- Duplicate for seamless loop -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/pertamina-logo.png" alt="Client 1" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/upnormal-logo.png" alt="Client 2" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/fore-logowebp.webp" alt="Client 3" class="partner-logo">
           </div>
-          <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="assets/img/PT.KBM-documentation-1.jpg" alt="Partner logo 1" class="partner-logo w-100 object-fit-contain" />
-            <!-- <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid"> -->
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-1.png" alt="Client 4" class="partner-logo">
           </div>
-          <!-- ...repeat for all 15 logos... -->
-
-          <!-- Duplicate set (exact copy — needed for seamless loop) -->
-          <!-- <div class="mx-4 d-flex align-items-center" style="width:135px; flex-shrink:0;">
-            <img src="/Partner-01_A.webp" alt="" aria-hidden="true" class="partner-logo w-100 object-fit-contain" />
-          </div> -->
-          <!-- ...repeat duplicates... -->
-
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-2.png" alt="Client 5" class="partner-logo">
+          </div>
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-3.png" alt="Client 6" class="partner-logo">
+          </div>
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-4.png" alt="Client 7" class="partner-logo">
+          </div>
+          <div class="mx-4 d-flex align-items-center" style="flex-shrink:0;">
+            <img src="assets/img/clients/client-5.png" alt="Client 8" class="partner-logo">
+          </div>
         </div>
       </div>
     </section>
-    <!-- client section -->
+    <!-- ======= /CLIENTS SECTION ======= -->
 
-    <!-- About Section -->
-    <section id="about" class=" bgc-default-1 padd-y-2">
 
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-            <h2>About Us</h2>
-            <!-- <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-        </div>
-        <!-- End Section Title -->
-
+    <!-- ======= ABOUT SECTION ======= -->
+    <section id="about">
       <div class="container">
-
-        <div class="text-gray text-about">  
-          <p>
-            PT. Kharisma Baja Mandiri adalah sebuah Perusahaan yang berdedikasi tinggi untuk menyediakan solusi terbaik di berbagai bidang Industri dengan berfokus di bidang General Contractor dan Supplier, yang mengerjakan berbagai pekerjaan konstruksi diantaranya: Pemotongan Kapal/Tongkang, Besi Tua, Alat-alat Berat, Bongkar Pabrik, Bongkar Gudang, Mengangkat Kapal Tenggelam, Mengurus Izin Selvige, Membersihkan Kerak-Kerak Pipa Bawah Laut, DII
-          </p>
-
-          <p>
-            Kami mengadakan Layanan terintegrasi yang dapat memenuhi kebutuhan bisnis secara menyeluruh.
-          </p>
-
-          <p>
-            Dengan Keunggulan dalam layanan dan Komitmen terhadap Kepuasan Klien, kamisiap menjadi Mitra yang Handal dalam memenuhi Kebutuhan bisnis Anda, Menyediakan solusi terbaik untuk Pertumbuhan dan Kesuksesan Bisnis Anda. Perusahaan kami memiliki Legalitas, Perizinan Aktif, dan Resmi.
-          </p>
+        <div class="section-title" data-aos="fade-up">
+          <h2>Tentang Kami</h2>
+          <div class="subtitle-line"></div>
         </div>
 
-        <div class="border mt-4"></div>
-
-        <!-- visi misi -->
-
-        <div class="row my-4 area-visi-misi text-center">
-
-            <div class="col-md-6 mt-4">
-                <h3 class="">Visi</h3>
-                <div>
-                    Visi kami adalah menjadi perusahaan konstruksi yang menyediakan layanan pengadaan barang dan jasa yang unggul dan terpercaya kepada pelanggan dengan profesionalisme dan integritas.
-                </div>
-            </div>
-
-            <div class="col-md-6 mt-4">
-                <h3 class="">Misi</h3>
-                <div>
-                    <ul>
-                      <li class="mt-4">
-                        Memberikan pelayanan dengan penuh semangat, antusiasme dan profesionalisme yang tinggi dengan setulus hati, sehingga pelanggan merasa dihargai dan dilayani dengan baik.
-                      </li>
-                      <li class="mt-4">
-                        Meningkatkan inovasi dan produktivitas dalam menyediakan kebutuhan konstruksi yang berkualitas dan terjangkau.
-                      </li>
-                      <li class="mt-4">
-                        Memupuk rasa kepercayaan dan kepedulian terhadap pelanggan, kontraktor dan mitra kerja yang saling menguntungkan.
-                      </li>
-                    </ul>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- visi misi -->
-
-      </div>
-    </section>
-    <!-- /About Section -->
-
-    <!-- Services Section -->
-    <section id="features" class="features section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Our Services</h2>
-        <!-- <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-      </div>
-      <!-- End Section Title -->
-
-      <div class="container">
-
-        <!-- Documentation 1 -->
-        <div class="row justify-content-between">
-
-          <div class="col-lg-5 d-flex align-items-center">
-
-            <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
-              <li class="nav-item">
-                <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Pemotongan Kapal Tongkang</h4>
-                    <!-- <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Pembersihan dan Pemotongan Besi Tua</h4>
-                    <!-- <p>
-                      Recusandae atque nihil. Delectus vitae non similique magnam molestiae sapiente similique
-                      tenetur aut voluptates sed voluptas ipsum voluptas
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                  <!-- <i class="bi bi-brightness-high"></i> -->
-                  <div>
-                    <h4 class="d-lg-block">Penyediaan Alat-Alat Berat</h4>
-                    <!-- <p>
-                      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
-                      Debitis nulla est maxime voluptas dolor aut
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-            </ul><!-- End Tab Nav -->
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-
-              <div class="tab-pane fade active show" id="features-tab-1">
-                <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-2">
-                <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-3">
-                <img src="assets/img/PT.KBM-documentation-1.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- ./ Documentation 1 -->
-
-        <br><br><br>
-
-        <!-- Documentation 2 -->
-
-        <div class="row justify-content-between">
-
-          <div class="col-lg-6">
-
-            <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-
-              <div class="tab-pane fade active show" id="features-tab-1">
-                <img src="assets/img/PT.KBM-documentation-2.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-2">
-                <img src="assets/img/PT.KBM-documentation-2.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-3">
-                <img src="assets/img/PT.KBM-documentation-2.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-            </div>
-
-          </div>
-
-          <div class="col-lg-5 d-flex align-items-center">
-
-
-            <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
-              <li class="nav-item">
-                <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Pembongkaran Pabrik</h4>
-                    <!-- <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Pembongkaran Gudang</h4>
-                    <!-- <p>
-                      Recusandae atque nihil. Delectus vitae non similique magnam molestiae sapiente similique
-                      tenetur aut voluptates sed voluptas ipsum voluptas
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                  <!-- <i class="bi bi-brightness-high"></i> -->
-                  <div>
-                    <h4 class="d-lg-block">Pengangkatan Kapal Tenggelam</h4>
-                    <!-- <p>
-                      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
-                      Debitis nulla est maxime voluptas dolor aut
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-            </ul><!-- End Tab Nav -->
-
-          </div>
-
-        </div>
-
-        <!-- ./ Documentation 2 -->
-
-        <br><br><br>
-
-        <!-- Documentation 3 -->
-        <div class="row justify-content-between">
-
-          <div class="col-lg-5 d-flex align-items-center">
-
-            <ul class="nav nav-tabs" data-aos="fade-up" data-aos-delay="100">
-              <li class="nav-item">
-                <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Mengurus Izin Selvige</h4>
-                    <!-- <p>
-                      Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-                      velit esse cillum dolore eu fugiat nulla pariatur
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                  
-                  <div>
-                    <h4 class="d-lg-block">Membersikan Kerak Pipa Bawah Laut</h4>
-                    <!-- <p>
-                      Recusandae atque nihil. Delectus vitae non similique magnam molestiae sapiente similique
-                      tenetur aut voluptates sed voluptas ipsum voluptas
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                  <!-- <i class="bi bi-brightness-high"></i> -->
-                  <div>
-                    <h4 class="d-lg-block">Pekerjaan General Contractor Lainnya</h4>
-                    <!-- <p>
-                      Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
-                      Debitis nulla est maxime voluptas dolor aut
-                    </p> -->
-                  </div>
-                </a>
-              </li>
-            </ul><!-- End Tab Nav -->
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-
-              <div class="tab-pane fade active show" id="features-tab-1">
-                <img src="assets/img/PT.KBM-documentation-3.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-2">
-                <img src="assets/img/PT.KBM-documentation-3.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-              
-              <div class="tab-pane fade" id="features-tab-3">
-                <img src="assets/img/PT.KBM-documentation-3.jpg" alt="" class="img-fluid">
-              </div><!-- End Tab Content Item -->
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- ./ Documentation 3 -->
-
-      </div>
-
-    </section>
-    <!-- /Services Section -->
-
-    <!-- Values Section -->
-    <section id="services" class="services section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Our Values</h2>
-        <p>
-          <i>Kami tetap berusaha memberikan pelayanan dan juga produk terbaik bagi seluruh konsumen</i>
-        </p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row g-5">
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="600">
-            <div class="service-item item-pink position-relative">
-              <i class="bi bi-chat-square-text icon"></i>
-              <div>
-                <h3>Kami Profesional</h3>
-                <p>Kami memiliki tim yang profesional dan terlatih serta berpengalaman didalam bidangnya, sehingga kami dapat menjamin kualitas dan keamanan produk dan jasa yang kami berikan.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item item-cyan position-relative">
-              <i class="bi bi-activity icon"></i>
-              <div>
-                <h3>Cepat & Efisien</h3>
-                <p>Kami tentu sangat mengerti bahwa konsumen perlu memiliki pengalaman yang nyaman, cepat, dan mudah dalam bertransaksi dan mendapatkan produk dan jasa kami.</p>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item item-orange position-relative">
-              <i class="bi bi-stars icon"></i>
-              <div>
-                <h3>Produk Berkualitas</h3>
-                <p>Kami juga berusaha menjaga kualitas dalam pelayanan produk dan jasa yang kami berikan kepada para klien dan konsumen kami.</p>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
+        <div class="about-text mb-4" data-aos="fade-up" data-aos-delay="100">
+          <p>PT. Desain Bangun adalah perusahaan yang bergerak di bidang jasa arsitektur dan desain interior dengan komitmen untuk menghadirkan solusi desain yang modern, fungsional, dan estetis. Kami melayani berbagai kebutuhan perancangan untuk hunian, perkantoran, ruang komersial, hingga bangunan profesional lainnya dengan mengutamakan kualitas, kenyamanan, dan kepuasan klien.</p>
           
-          <!-- End Service Item -->
+          <p>
+            Kami menyediakan layanan terintegrasi mulai dari konsultasi desain, perencanaan arsitektur, desain interior, visualisasi 3D, hingga pendampingan pelaksanaan proyek. Dengan perpaduan kreativitas, inovasi, dan detail pengerjaan yang profesional, kami berupaya menciptakan ruang yang tidak hanya indah secara visual tetapi juga optimal dalam fungsi dan kenyamanan.
+          </p>
 
+          <p>
+            Didukung oleh tim yang berpengalaman dan profesional di bidangnya, PT. Desain Bangun siap menjadi mitra terpercaya dalam mewujudkan konsep dan ruang impian Anda. Kami selalu mengedepankan kualitas layanan, ketepatan waktu, serta komitmen terhadap hasil terbaik dalam setiap proyek yang kami kerjakan.
+          </p>
+        </div>
+
+        <hr class="my-5" style="border-color:#e8ddd2;">
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="visi-misi-card">
+              <h3><i class="bi bi-eye me-2" style="color:var(--clr-3);"></i>Visi</h3>
+              <p>
+                Menjadi perusahaan arsitektur dan desain interior yang unggul, inovatif, dan terpercaya dalam menghadirkan solusi ruang yang estetis, fungsional, dan berkualitas tinggi untuk memenuhi kebutuhan klien di berbagai sektor.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="visi-misi-card">
+              <h3><i class="bi bi-bullseye me-2" style="color:var(--clr-3);"></i>Misi</h3>
+              <ul>
+                <li>Memberikan layanan arsitektur dan desain interior dengan profesionalisme, kreativitas, dan perhatian terhadap detail dalam setiap proyek.</li>
+                <li>Menghadirkan desain yang modern, nyaman, fungsional, dan sesuai dengan kebutuhan serta karakter setiap klien.</li>
+                <li>Membangun hubungan kerja yang harmonis, terpercaya, dan saling menguntungkan dengan klien, mitra, dan seluruh pihak terkait.</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
       </div>
-
     </section>
-    <!-- /Vlaues Section -->
+    <!-- ======= /ABOUT SECTION ======= -->
 
-    <!-- Team Section -->
-    <section id="team" class="testimonials section light-background">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Our Team</h2>
-        <!-- <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-      </div><!-- End Section Title -->
+    <!-- ======= SERVICES SECTION ======= -->
+    <section id="features">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Layanan Kami</h2>
+          <div class="subtitle-line"></div>
+          <p>Solusi arsitektur dan desain interior profesional untuk menciptakan ruang yang nyaman, modern, dan bernilai estetis tinggi.</p>
+        </div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-block">
 
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
+          <!-- Group 1 -->
+          <div class="service-row" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-img-wrap">
+              <img src="assets/img/bangunan.jpg" alt="Documentation 1">
+            </div>
+            <div class="service-items-list">
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-water"></i></div>
+                <div><h5>Perencanaan dan Desain Bangunan</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-recycle"></i></div>
+                <div><h5>Desain Rumah Tinggal Modern</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-truck"></i></div>
+                <div><h5>Desain Bangunan Komersial dan Perkantoran</h5></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="service-row reverse" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-img-wrap">
+              <img src="assets/img/bangunan-2.jpg" alt="Documentation 2">
+            </div>
+            <div class="service-items-list">
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-building-x"></i></div>
+                <div><h5>Desain Interior Rumah dan Apartemen</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-box"></i></div>
+                <div><h5>Desain Interior Kantor dan Workspace</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-arrow-up-circle"></i></div>
+                <div><h5>Desain Interior Cafe, Restaurant, dan Toko</h5></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="service-row" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-img-wrap">
+              <img src="assets/img/bangunan-3-b.jpg" alt="Documentation 3">
+            </div>
+            <div class="service-items-list">
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-file-earmark-check"></i></div>
+                <div><h5>Konsultasi Konsep dan Tata Ruang</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-droplet-half"></i></div>
+                <div><h5>Pendampingan Pelaksanaan Proyek</h5></div>
+              </div>
+              <div class="service-item-card">
+                <div class="svc-icon"><i class="bi bi-tools"></i></div>
+                <div><h5>Pekerjaan Konstruksi dan General Contractor</h5></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ======= /SERVICES SECTION ======= -->
+
+
+    <!-- ======= VALUES SECTION ======= -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Nilai-Nilai Kami</h2>
+          <div class="subtitle-line"></div>
+          <p><em>Kami tetap berusaha memberikan pelayanan dan produk terbaik bagi seluruh konsumen</em></p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="value-card">
+              <div class="value-icon orange"><i class="bi bi-person-check"></i></div>
+              <h3>Kami Profesional</h3>
+              <p>Kami memiliki tim yang profesional dan terlatih serta berpengalaman di bidangnya, sehingga kami dapat menjamin kualitas dan keamanan produk dan jasa yang kami berikan.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="value-card">
+              <div class="value-icon red"><i class="bi bi-lightning-charge"></i></div>
+              <h3>Cepat &amp; Efisien</h3>
+              <p>Kami sangat mengerti bahwa konsumen perlu memiliki pengalaman yang nyaman, cepat, dan mudah dalam bertransaksi dan mendapatkan produk dan jasa kami.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mx-auto" data-aos="fade-up" data-aos-delay="300">
+            <div class="value-card">
+              <div class="value-icon dark"><i class="bi bi-stars"></i></div>
+              <h3>Produk Berkualitas</h3>
+              <p>Kami juga berusaha menjaga kualitas dalam pelayanan produk dan jasa yang kami berikan kepada para klien dan konsumen kami.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ======= /VALUES SECTION ======= -->
+
+
+    <!-- ======= TEAM SECTION ======= -->
+    <section id="team">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Tim Kami</h2>
+          <div class="subtitle-line"></div>
+          <p>Para profesional berpengalaman di balik kesuksesan kami</p>
+        </div>
+
+        <div class="swiper team-swiper" data-aos="fade-up" data-aos-delay="100">
           <div class="swiper-wrapper">
 
-            <!-- Komisaris -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Rizky Aditya Putra</h3>
-                  <h4>Komisaris</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Rizky Aditya Putra" onerror="this.src='https://ui-avatars.com/api/?name=RA&background=FE9E55&color=fff&size=90'">
+                <h3>Rizky Aditya Putra</h3>
+                <h4>Komisaris</h4>
               </div>
             </div>
-            <!-- ./ Komisaris -->
 
-            <!-- Direktur -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Syaiful Bahri</h3>
-                  <h4>Direktur</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Syaiful Bahri" onerror="this.src='https://ui-avatars.com/api/?name=SB&background=FE9E55&color=fff&size=90'">
+                <h3>Syaiful Bahri</h3>
+                <h4>Direktur</h4>
               </div>
             </div>
-            <!-- ./ Direktur -->
 
-            <!-- Manager Marketing -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Dolly Dwi N.</h3>
-                  <h4>Manager Marketing</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Dolly Dwi N." onerror="this.src='https://ui-avatars.com/api/?name=DD&background=FE9E55&color=fff&size=90'">
+                <h3>Dolly Dwi N.</h3>
+                <h4>Manager Marketing</h4>
               </div>
             </div>
-            <!-- ./ Manager Marketing -->
 
-            <!-- Manager Operasional -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Heru</h3>
-                  <h4>Manager Operasional</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Heru" onerror="this.src='https://ui-avatars.com/api/?name=HE&background=FE9E55&color=fff&size=90'">
+                <h3>Heru</h3>
+                <h4>Manager Operasional</h4>
               </div>
             </div>
-            <!-- ./ Manager Operasional -->
 
-            <!-- Manager Keuangan -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Rima Mas Ruroh</h3>
-                  <h4>Manager Keuangan</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Rima Mas Ruroh" onerror="this.src='https://ui-avatars.com/api/?name=RM&background=FE9E55&color=fff&size=90'">
+                <h3>Rima Mas Ruroh</h3>
+                <h4>Manager Keuangan</h4>
               </div>
             </div>
-            <!-- ./ Manager Keuangan -->
 
-            <!-- Staff Keuangan -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Rima Mas Ruroh</h3>
-                  <h4>Staff Keuangan</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Wahyu" onerror="this.src='https://ui-avatars.com/api/?name=WA&background=FE9E55&color=fff&size=90'">
+                <h3>Wahyu</h3>
+                <h4>Staff Operasional</h4>
               </div>
             </div>
-            <!-- ./ Staff Keuangan -->
 
-            <!-- Staff Operasional -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Wahyu</h3>
-                  <h4>Staff Operasional</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Mustafa Faisal" onerror="this.src='https://ui-avatars.com/api/?name=MF&background=FE9E55&color=fff&size=90'">
+                <h3>Mustafa Faisal</h3>
+                <h4>Staff Humas</h4>
               </div>
             </div>
-            <!-- ./ Staff Operasional -->
 
-            <!-- Staff Humas -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Mustafa Faisal</h3>
-                  <h4>Staff Humas</h4>
-                </div>
-                <!-- <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p> -->
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Dewi H." onerror="this.src='https://ui-avatars.com/api/?name=DH&background=FE9E55&color=fff&size=90'">
+                <h3>Dewi H.</h3>
+                <h4>Staff</h4>
               </div>
             </div>
-            <!-- ./ Staff Humas -->
 
-            <!-- Staff -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Dewi H.</h3>
-                  <h4>Staff</h4>
-                </div>
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Widiyanti" onerror="this.src='https://ui-avatars.com/api/?name=WI&background=FE9E55&color=fff&size=90'">
+                <h3>Widiyanti</h3>
+                <h4>Staff</h4>
               </div>
             </div>
-            <!-- ./ Staff -->
 
-            <!-- Staff -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Widiyanti</h3>
-                  <h4>Staff</h4>
-                </div>
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="M. Adi" onerror="this.src='https://ui-avatars.com/api/?name=MA&background=FE9E55&color=fff&size=90'">
+                <h3>M. Adi</h3>
+                <h4>Staff</h4>
               </div>
             </div>
-            <!-- ./ Staff -->
 
-            <!-- Staff -->
             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>M. Adi</h3>
-                  <h4>Staff</h4>
-                </div>
+              <div class="team-card">
+                <div class="team-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <img src="assets/img/testimonials/testimonials-1.jpg" alt="Dian S." onerror="this.src='https://ui-avatars.com/api/?name=DS&background=FE9E55&color=fff&size=90'">
+                <h3>Dian S.</h3>
+                <h4>Staff</h4>
               </div>
             </div>
-            <!-- ./ Staff -->
-
-            <!-- Last Staff -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <div class="profile mt-4">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                  <h3>Dian S.</h3>
-                  <h4>Staff</h4> 
-                </div>
-              </div>
-            </div>
-            <!-- ./ Last Staff -->
 
           </div>
-          <div class="swiper-pagination"></div>
+          <div class="swiper-pagination mt-4 position-relative" style="bottom:auto;"></div>
         </div>
 
       </div>
-
     </section>
-    <!-- /Team Section -->
+    <!-- ======= /TEAM SECTION ======= -->
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <!-- <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-      </div><!-- End Section Title -->
+    <!-- ======= CONTACT SECTION ======= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Kontak</h2>
+          <div class="subtitle-line"></div>
+          <p>Jangan ragu untuk menghubungi kami kapan saja</p>
+        </div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4 justify-content-center">
 
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-            <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up" data-aos-delay="200">
-              <i class="bi bi-geo-alt"></i>
-              <h3>Address</h3>
+          <div class="col-lg-5 col-md-8" data-aos="fade-up" data-aos-delay="100">
+            <div class="contact-card">
+              <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <h3>Alamat</h3>
               <p>Jl. Menteng Tenggulung RT.10/RW.10 No.25 - Jakarta Pusat</p>
             </div>
-          </div><!-- End Info Item -->
+          </div>
 
-          <div class="col-lg-3 col-md-6">
-            <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-telephone"></i>
-              <h3>Call Us</h3>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="contact-card">
+              <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+              <h3>WhatsApp</h3>
               <a href="https://wa.me/6281283979170?text=Hallo%20PT.%20Kharisma%20Baja%20Mandiri..." target="_blank">
                 <p>+62 812-8397-9170</p>
               </a>
             </div>
-          </div><!-- End Info Item -->
+          </div>
 
-          <div class="col-lg-3 col-md-6">
-            <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-envelope"></i>
-              <h3>Email Us</h3>
-              <p>info@example.com</p>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="contact-card">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <h3>Email</h3>
+              <a href="mailto:info@example.com">
+                <p>info@example.com</p>
+              </a>
             </div>
-          </div><!-- End Info Item -->
+          </div>
 
         </div>
-
-    
-
       </div>
-
-    </section><!-- /Contact Section -->
+    </section>
+    <!-- ======= /CONTACT SECTION ======= -->
 
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
 
-
-    <div class="container copyright text-center mt-4">
-      <p>DESAIN-<span class="text-default-3">BANGUN</span></p>
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">DESAIN-<span>BANGUN</span></div>
+      <p>© 2025 PT. Kharisma Baja Mandiri. All rights reserved.</p>
     </div>
-
   </footer>
 
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/6281283979170?text=Hallo%20PT.%20Kharisma%20Baja%20Mandiri..." target="_blank" class="wa-float" title="Hubungi via WhatsApp" aria-label="Chat WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#hero" id="scroll-top" aria-label="Scroll to top">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script>
+    // AOS Init
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60
+    });
+
+    // Preloader
+    window.addEventListener('load', () => {
+      const pre = document.getElementById('preloader');
+      if (pre) {
+        pre.style.opacity = '0';
+        setTimeout(() => pre.remove(), 400);
+      }
+    });
+
+    // Scroll Top visibility
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('active', window.scrollY > 300);
+    });
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 90) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // Team Swiper
+    new Swiper('.team-swiper', {
+      loop: true,
+      speed: 600,
+      autoplay: { delay: 4500, disableOnInteraction: false },
+      slidesPerView: 1,
+      spaceBetween: 24,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      breakpoints: {
+        576:  { slidesPerView: 2 },
+        992:  { slidesPerView: 3 },
+        1200: { slidesPerView: 4 }
+      }
+    });
+  </script>
 
 </body>
-
 </html>
